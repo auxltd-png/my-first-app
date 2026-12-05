@@ -1,11 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#101a35">
+    <title>ちいさな冒険</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    ようこそ私のページへ！
+    <main class="game-shell">
+        <header class="game-heading">
+            <div>
+                <p class="eyebrow">SIDE-SCROLLING MINI GAME</p>
+                <h1>ちいさな冒険</h1>
+            </div>
+            <p class="desktop-help">移動 <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd>　ジャンプ <kbd>Space</kbd> / <kbd>↑</kbd></p>
+        </header>
+
+        <section class="game-frame" aria-label="横スクロールアクションゲーム">
+            <canvas id="game" width="960" height="540" aria-label="ゲーム画面"></canvas>
+            <div class="game-message" id="game-message">
+                <p class="message-kicker">READY, SET, GO!</p>
+                <h2 id="message-title">冒険に出発しよう</h2>
+                <p id="message-text">足場を飛びこえて、旗のあるゴールを目指そう。</p>
+                <button id="start-button" type="button">スタート</button>
+            </div>
+        </section>
+
+        <div class="mobile-controls" aria-label="ゲーム操作">
+            <div class="direction-controls">
+                <button class="control-button" type="button" data-control="left" aria-label="左へ移動">←</button>
+                <button class="control-button" type="button" data-control="right" aria-label="右へ移動">→</button>
+            </div>
+            <button class="control-button jump-button" type="button" data-control="jump" aria-label="ジャンプ">ジャンプ</button>
+        </div>
+
+        <footer class="game-footer">
+            <span>落ちても大丈夫。スタート地点からやり直せます。</span>
+            <span>ゴールの旗まであと <strong id="distance">—</strong></span>
+        </footer>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
