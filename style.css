@@ -3,9 +3,9 @@
 }
 
 :root {
-  color: #172033;
+  color: #eaf6ff;
   font-family: "Trebuchet MS", "Hiragino Kaku Gothic ProN", sans-serif;
-  background: #bfe8ff;
+  background: #090c1a;
 }
 
 body {
@@ -14,13 +14,22 @@ body {
   margin: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(#79c8ef 0%, #bfe8ff 72%, #edf9ff 100%);
+  background:
+    radial-gradient(circle at 50% 20%, rgba(69, 71, 140, 0.42), transparent 36rem),
+    linear-gradient(135deg, #090c1a 0%, #17182f 55%, #311b45 100%);
 }
 
 .game-shell {
   position: relative;
   width: min(960px, 100vw);
   line-height: 0;
+  border: 2px solid rgba(129, 230, 255, 0.38);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 8px rgba(7, 10, 25, 0.8),
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(93, 205, 255, 0.12);
 }
 
 .hud {
@@ -29,8 +38,12 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 18px;
-  color: white;
-  background: #172033;
+  color: #dff7ff;
+  background:
+    linear-gradient(90deg, rgba(20, 31, 57, 0.96), rgba(35, 28, 67, 0.96)),
+    #172033;
+  border-bottom: 2px solid rgba(112, 222, 255, 0.42);
+  text-shadow: 0 0 10px rgba(112, 222, 255, 0.7);
   font-size: clamp(12px, 2vw, 18px);
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -42,7 +55,7 @@ canvas {
   height: auto;
   display: block;
   image-rendering: pixelated;
-  background: #90d7f5;
+  background: #17162f;
 }
 
 .overlay {
@@ -50,7 +63,8 @@ canvas {
   inset: 48px 0 0;
   display: grid;
   place-items: center;
-  background: rgba(23, 32, 51, 0.42);
+  background: rgba(8, 10, 27, 0.58);
+  backdrop-filter: blur(3px);
   line-height: 1.5;
 }
 
@@ -62,33 +76,38 @@ canvas {
   width: min(380px, 82%);
   padding: 28px;
   text-align: center;
-  border: 5px solid #172033;
+  border: 3px solid #74ddff;
   border-radius: 10px;
-  background: #fff8dc;
-  box-shadow: 8px 8px 0 rgba(23, 32, 51, 0.45);
+  background:
+    linear-gradient(135deg, rgba(22, 28, 58, 0.98), rgba(54, 29, 79, 0.98));
+  box-shadow:
+    8px 8px 0 rgba(7, 10, 25, 0.75),
+    0 0 28px rgba(116, 221, 255, 0.28);
 }
 
 .panel h1 {
   margin: 0 0 8px;
-  color: #ed6a5a;
+  color: #74ddff;
   font-size: clamp(28px, 7vw, 48px);
   line-height: 1;
   text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(116, 221, 255, 0.72);
 }
 
 .panel p {
   margin: 12px 0 20px;
   font-weight: 700;
+  color: #dff7ff;
 }
 
 button {
   border: 0;
   color: white;
-  background: #ed6a5a;
+  background: linear-gradient(135deg, #fe5f75, #ef476f);
   font: inherit;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 5px 0 #b7473b;
+  box-shadow: 0 5px 0 #a72d4b, 0 0 18px rgba(254, 95, 117, 0.36);
 }
 
 .panel button {
