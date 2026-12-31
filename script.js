@@ -195,65 +195,63 @@ function update() {
 }
 
 function drawBackground() {
-  const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  gradient.addColorStop(0, "#090c25");
-  gradient.addColorStop(0.58, "#25204d");
-  gradient.addColorStop(1, "#7b3f69");
-  ctx.fillStyle = gradient;
+  ctx.fillStyle = "#282052";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.save();
-  ctx.shadowColor = "#a8efff";
-  ctx.shadowBlur = 30;
-  ctx.fillStyle = "#dffaff";
-  ctx.beginPath();
-  ctx.arc(790 - (cameraX * 0.04) % 100, 112, 42, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#25204d";
-  ctx.beginPath();
-  ctx.arc(808 - (cameraX * 0.04) % 100, 98, 40, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.fillStyle = "rgba(204,238,255,0.78)";
+  ctx.fillStyle = "#fff3c4";
   for (let i = 0; i < 48; i += 1) {
     const x = (i * 97 - cameraX * 0.08) % (canvas.width + 100);
     const y = 28 + (i * 53) % 260;
-    const size = i % 7 === 0 ? 2 : 1;
+    const size = i % 7 === 0 ? 4 : 2;
     ctx.fillRect(x < 0 ? x + canvas.width + 100 : x, y, size, size);
   }
 
-  ctx.fillStyle = "rgba(230,126,255,0.12)";
-  ctx.beginPath();
-  ctx.ellipse(480, 420, 650, 150, 0, 0, Math.PI * 2);
-  ctx.fill();
+  const sunX = 790 - (cameraX * 0.04) % 180;
+  ctx.fillStyle = "#f5d76e";
+  ctx.fillRect(sunX - 40, 82, 80, 80);
+  ctx.fillStyle = "#e99563";
+  for (let y = 94; y < 158; y += 16) {
+    ctx.fillRect(sunX - 40, y, 80, 5);
+  }
 
-  ctx.fillStyle = "rgba(12,18,42,0.72)";
+  ctx.fillStyle = "#45356f";
   ctx.beginPath();
-  ctx.moveTo(0, 430);
+  ctx.moveTo(0, 394);
   for (let i = 0; i <= 12; i += 1) {
     const x = i * 100 - (cameraX * 0.12) % 100;
-    const height = 46 + (i % 3) * 24;
-    ctx.lineTo(x - 50, 470 - height);
-    ctx.lineTo(x + 50, 430);
+    const peak = 284 + (i % 3) * 27;
+    ctx.lineTo(x - 42, 394);
+    ctx.lineTo(x, peak);
+    ctx.lineTo(x + 42, 394);
   }
-  ctx.lineTo(canvas.width, 540);
-  ctx.lineTo(0, 540);
+  ctx.lineTo(canvas.width, 430);
+  ctx.lineTo(0, 430);
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = "rgba(10,12,34,0.84)";
+  ctx.fillStyle = "#302653";
   ctx.beginPath();
-  ctx.moveTo(0, 470);
+  ctx.moveTo(0, 435);
   for (let i = 0; i <= 16; i += 1) {
     const x = i * 80 - (cameraX * 0.22) % 80;
-    ctx.lineTo(x - 35, 462 - (i % 4) * 5);
-    ctx.lineTo(x + 35, 470);
+    const buildingHeight = 42 + (i % 4) * 18;
+    ctx.lineTo(x - 25, 435);
+    ctx.lineTo(x - 25, 435 - buildingHeight);
+    ctx.lineTo(x - 8, 435 - buildingHeight);
+    ctx.lineTo(x - 8, 435 - buildingHeight - (i % 3) * 10);
+    ctx.lineTo(x + 10, 435 - buildingHeight - (i % 3) * 10);
+    ctx.lineTo(x + 10, 435);
   }
   ctx.lineTo(canvas.width, 540);
   ctx.lineTo(0, 540);
   ctx.fill();
+
+  ctx.fillStyle = "#e99563";
+  for (let i = 0; i < 42; i += 1) {
+    const x = (i * 71 - cameraX * 0.22) % (canvas.width + 80);
+    const y = 365 + (i * 29) % 65;
+    ctx.fillRect(x < 0 ? x + canvas.width + 80 : x, y, 4, 6);
+  }
 }
 
 function drawPlatforms() {
@@ -261,23 +259,16 @@ function drawPlatforms() {
     const x = platform.x - cameraX;
     if (x + platform.width < 0 || x > canvas.width) continue;
 
-    ctx.fillStyle = "#15172f";
+    ctx.fillStyle = "#48366d";
     ctx.fillRect(x, platform.y, platform.width, platform.height);
-    ctx.fillStyle = "#37b7d6";
-    ctx.shadowColor = "#74ddff";
-    ctx.shadowBlur = 12;
-    ctx.fillRect(x, platform.y, platform.width, 10);
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#9cecff";
-    ctx.fillRect(x, platform.y, platform.width, 4);
-
-    ctx.strokeStyle = "rgba(109,229,255,0.22)";
-    ctx.lineWidth = 1;
-    for (let px = x + 20; px < x + platform.width; px += 36) {
-      ctx.beginPath();
-      ctx.moveTo(px, platform.y + 16);
-      ctx.lineTo(px + 14, platform.y + platform.height);
-      ctx.stroke();
+    ctx.fillStyle = "#79c267";
+    ctx.fillRect(x, platform.y, platform.width, 8);
+    ctx.fillStyle = "#b3e273";
+    ctx.fillRect(x, platform.y, platform.width, 3);
+    ctx.fillStyle = "#312653";
+    for (let px = x + 8; px < x + platform.width; px += 24) {
+      ctx.fillRect(px, platform.y + 17, 12, 4);
+      ctx.fillRect(px - 8, platform.y + 33, 12, 4);
     }
   }
 }
@@ -288,113 +279,88 @@ function drawCoins() {
     const x = coin.x - cameraX;
     if (x < -20 || x > canvas.width + 20) continue;
 
-    ctx.save();
-    ctx.shadowColor = "#ffe66d";
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = "#ffd166";
-    ctx.beginPath();
-    ctx.ellipse(x, coin.y, coin.radius * 0.7, coin.radius, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#fff3a6";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.fillStyle = "#fff7bd";
-    ctx.beginPath();
-    ctx.ellipse(x - 3, coin.y - 4, 3, 7, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    const pixelSize = 4;
+    ctx.fillStyle = "#c77d32";
+    ctx.fillRect(x - 8, coin.y - 12, 16, 24);
+    ctx.fillStyle = "#f5d76e";
+    ctx.fillRect(x - 4, coin.y - 12, 8, 24);
+    ctx.fillRect(x - 8, coin.y - 8, 16, 16);
+    ctx.fillStyle = "#fff3c4";
+    ctx.fillRect(x - 4, coin.y - 8, pixelSize, 8);
+    ctx.fillStyle = "#c77d32";
+    ctx.fillRect(x + 4, coin.y - 4, 4, 8);
   }
 }
 
 function drawEnemies() {
   for (const enemy of enemies) {
     const x = enemy.x - cameraX;
-    ctx.save();
-    ctx.shadowColor = "#ef476f";
-    ctx.shadowBlur = 14;
-    ctx.fillStyle = "#7d284d";
-    ctx.beginPath();
-    ctx.moveTo(x + 18, enemy.y);
-    ctx.lineTo(x + 34, enemy.y + 10);
-    ctx.lineTo(x + 36, enemy.y + 28);
-    ctx.lineTo(x + 27, enemy.y + 36);
-    ctx.lineTo(x + 9, enemy.y + 36);
-    ctx.lineTo(x, enemy.y + 28);
-    ctx.lineTo(x + 2, enemy.y + 10);
-    ctx.closePath();
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#ff8fa3";
-    ctx.fillRect(x + 7, enemy.y + 12, 8, 5);
-    ctx.fillRect(x + 21, enemy.y + 12, 8, 5);
-    ctx.fillStyle = "#1b1024";
-    ctx.fillRect(x + 11, enemy.y + 13, 4, 3);
-    ctx.fillRect(x + 21, enemy.y + 13, 4, 3);
-    ctx.fillStyle = "#ef476f";
-    ctx.fillRect(x + 12, enemy.y + 28, 12, 3);
-    ctx.restore();
+    if (x + enemy.width < 0 || x > canvas.width) continue;
+    ctx.fillStyle = "#5d3b86";
+    ctx.fillRect(x + 4, enemy.y + 8, 28, 24);
+    ctx.fillRect(x + 8, enemy.y + 4, 20, 32);
+    ctx.fillStyle = "#e99563";
+    ctx.fillRect(x + 4, enemy.y + 28, 8, 8);
+    ctx.fillRect(x + 24, enemy.y + 28, 8, 8);
+    ctx.fillStyle = "#fff3c4";
+    ctx.fillRect(x + 8, enemy.y + 12, 8, 8);
+    ctx.fillRect(x + 20, enemy.y + 12, 8, 8);
+    ctx.fillStyle = "#302653";
+    ctx.fillRect(x + 12, enemy.y + 16, 4, 4);
+    ctx.fillRect(x + 20, enemy.y + 16, 4, 4);
+    ctx.fillStyle = "#e94f72";
+    ctx.fillRect(x + 12, enemy.y + 26, 12, 4);
   }
 }
 
 function drawGoal() {
   const x = goal.x - cameraX;
-  ctx.fillStyle = "#b8efff";
-  ctx.shadowColor = "#74ddff";
-  ctx.shadowBlur = 16;
-  ctx.fillRect(x, goal.y, 8, goal.height);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#ff4d78";
+  ctx.fillStyle = "#fff3c4";
+  ctx.fillRect(x, goal.y, 6, goal.height);
+  ctx.fillStyle = "#c77d32";
+  ctx.fillRect(x - 4, goal.y + goal.height - 4, 14, 6);
+  ctx.fillStyle = "#e94f72";
   ctx.beginPath();
-  ctx.moveTo(x + 8, goal.y);
-  ctx.lineTo(x + 82, goal.y + 30);
-  ctx.lineTo(x + 8, goal.y + 60);
+  ctx.moveTo(x + 6, goal.y + 4);
+  ctx.lineTo(x + 72, goal.y + 4);
+  ctx.lineTo(x + 72, goal.y + 44);
+  ctx.lineTo(x + 6, goal.y + 44);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = "#ffd166";
-  ctx.beginPath();
-  ctx.arc(x + 4, goal.y - 4, 7, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = "#f5d76e";
+  ctx.fillRect(x + 14, goal.y + 12, 8, 8);
+  ctx.fillRect(x + 30, goal.y + 12, 8, 8);
+  ctx.fillRect(x + 46, goal.y + 12, 8, 8);
+  ctx.fillRect(x + 22, goal.y + 28, 24, 5);
 }
 
 function drawPlayer() {
   if (invulnerable > 0 && Math.floor(invulnerable / 6) % 2 === 0) return;
 
   const x = player.x - cameraX;
-  ctx.save();
-  ctx.shadowColor = "#74ddff";
-  ctx.shadowBlur = 12;
-  ctx.fillStyle = "#1c3558";
-  ctx.beginPath();
-  ctx.moveTo(x + 6, player.y + 12);
-  ctx.lineTo(x + 28, player.y + 12);
-  ctx.lineTo(x + 34, player.y + 40);
-  ctx.lineTo(x + 28, player.y + 46);
-  ctx.lineTo(x + 6, player.y + 46);
-  ctx.lineTo(x, player.y + 38);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = "#5ac8e8";
-  ctx.fillRect(x + 5, player.y + 19, 24, 5);
-  ctx.fillStyle = "#b4efff";
-  ctx.beginPath();
-  ctx.moveTo(x + 7, player.y);
-  ctx.lineTo(x + 27, player.y);
-  ctx.lineTo(x + 31, player.y + 15);
-  ctx.lineTo(x + 25, player.y + 20);
-  ctx.lineTo(x + 9, player.y + 20);
-  ctx.lineTo(x + 3, player.y + 15);
-  ctx.closePath();
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#0b1020";
-  ctx.fillRect(x + 8, player.y + 7, 18, 7);
-  ctx.fillStyle = "#74ddff";
-  ctx.fillRect(x + 11, player.y + 9, 4, 3);
-  ctx.fillRect(x + 20, player.y + 9, 4, 3);
-  ctx.fillStyle = "#fe5f75";
-  ctx.fillRect(x + 5, player.y + 42, 9, 8);
-  ctx.fillRect(x + 20, player.y + 42, 9, 8);
-  ctx.restore();
+  ctx.fillStyle = "#302653";
+  ctx.fillRect(x + 4, player.y + 16, 26, 24);
+  ctx.fillStyle = "#e99563";
+  ctx.fillRect(x + 7, player.y + 2, 20, 18);
+  ctx.fillStyle = "#47316b";
+  ctx.fillRect(x + 4, player.y, 26, 8);
+  ctx.fillRect(x, player.y + 5, 8, 6);
+  ctx.fillRect(x + 25, player.y + 4, 8, 5);
+  ctx.fillStyle = "#fff3c4";
+  ctx.fillRect(x + 12, player.y + 8, 4, 4);
+  ctx.fillRect(x + 21, player.y + 8, 4, 4);
+  ctx.fillStyle = "#e94f72";
+  ctx.fillRect(x + 10, player.y + 20, 16, 8);
+  ctx.fillStyle = "#79c267";
+  ctx.fillRect(x + 12, player.y + 21, 12, 4);
+  ctx.fillStyle = "#46316d";
+  ctx.fillRect(x + 4, player.y + 28, 26, 12);
+  ctx.fillStyle = "#f5d76e";
+  ctx.fillRect(x + 2, player.y + 38, 12, 8);
+  ctx.fillRect(x + 20, player.y + 38, 12, 8);
+  ctx.fillStyle = "#fff3c4";
+  ctx.fillRect(x + 6, player.y + 39, 7, 3);
+  ctx.fillRect(x + 24, player.y + 39, 7, 3);
 }
 
 function draw() {
