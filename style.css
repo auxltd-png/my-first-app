@@ -136,6 +136,14 @@ canvas {
   text-shadow: 0 0 18px rgba(116, 221, 255, 0.72);
 }
 
+.panel h1.game-over-title {
+  color: #ff6482;
+  font-size: clamp(38px, 9vw, 64px);
+  text-shadow:
+    0 0 8px rgba(255, 100, 130, 0.9),
+    0 0 24px rgba(255, 100, 130, 0.55);
+}
+
 .panel p {
   margin: 12px 0 20px;
   font-weight: 700;

@@ -70,6 +70,7 @@ function resetGame() {
   score = 0;
   health = 3;
   invulnerable = 0;
+  titleElement.classList.remove("game-over-title");
   player.x = 80;
   player.y = 380;
   player.vx = 0;
@@ -108,6 +109,7 @@ function respawnPlayer() {
 function finishGame(won) {
   state = won ? "won" : "lost";
   titleElement.textContent = won ? "クリア!" : "ゲームオーバー";
+  titleElement.classList.toggle("game-over-title", !won);
   messageElement.textContent = won
     ? `ゴール! コイン ${score}枚を回収`
     : "ライフがなくなりました";
@@ -158,11 +160,8 @@ function update() {
     if (invulnerable <= 0 && rectsOverlap(player, enemy)) {
       health -= 1;
       updateHud();
-      if (health <= 0) {
-        finishGame(false);
-        return;
-      }
-      respawnPlayer();
+      finishGame(false);
+      return;
     }
   }
 
