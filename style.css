@@ -15,21 +15,41 @@ body {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 50% 20%, rgba(69, 71, 140, 0.42), transparent 36rem),
-    linear-gradient(135deg, #090c1a 0%, #17182f 55%, #311b45 100%);
+    radial-gradient(circle at 18% 20%, rgba(0, 255, 255, 0.12), transparent 28rem),
+    radial-gradient(circle at 82% 70%, rgba(255, 42, 180, 0.14), transparent 30rem),
+    linear-gradient(135deg, #050611 0%, #09091d 52%, #15071f 100%);
 }
 
 .game-shell {
   position: relative;
   width: min(960px, 100vw);
   line-height: 0;
-  border: 2px solid rgba(129, 230, 255, 0.38);
-  border-radius: 8px;
+  border: 1px solid rgba(103, 249, 255, 0.66);
+  border-radius: 4px;
   overflow: hidden;
   box-shadow:
-    0 0 0 8px rgba(7, 10, 25, 0.8),
-    0 24px 70px rgba(0, 0, 0, 0.55),
-    0 0 32px rgba(93, 205, 255, 0.12);
+    0 0 0 7px rgba(5, 7, 20, 0.92),
+    0 0 0 8px rgba(255, 42, 180, 0.16),
+    0 24px 70px rgba(0, 0, 0, 0.75),
+    0 0 38px rgba(0, 238, 255, 0.18);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.game-shell::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  inset: 48px 0 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.018) 0,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
 }
 
 .hud {
@@ -40,14 +60,37 @@ body {
   padding: 0 18px;
   color: #dff7ff;
   background:
-    linear-gradient(90deg, rgba(20, 31, 57, 0.96), rgba(35, 28, 67, 0.96)),
+    linear-gradient(90deg, rgba(5, 12, 31, 0.98), rgba(22, 10, 43, 0.96)),
     #172033;
-  border-bottom: 2px solid rgba(112, 222, 255, 0.42);
-  text-shadow: 0 0 10px rgba(112, 222, 255, 0.7);
+  border-bottom: 1px solid rgba(103, 249, 255, 0.82);
+  text-shadow: 0 0 10px rgba(103, 249, 255, 0.9);
   font-size: clamp(12px, 2vw, 18px);
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   line-height: 1;
+}
+
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 2px;
+  box-shadow: 0 0 9px currentColor;
+}
+
+.hud::before {
+  left: 0;
+  width: 28%;
+  color: #67f9ff;
+  background: #67f9ff;
+}
+
+.hud::after {
+  right: 0;
+  width: 18%;
+  color: #ff2ab4;
+  background: #ff2ab4;
 }
 
 .score-display {
@@ -62,17 +105,17 @@ body {
   min-width: 180px;
   justify-content: center;
   padding: 8px 18px 10px;
-  color: #fff5b0;
-  border: 2px solid rgba(255, 214, 102, 0.72);
-  border-radius: 0 0 14px 14px;
+  color: #dffcff;
+  border: 1px solid rgba(255, 42, 180, 0.75);
+  border-radius: 0 0 8px 8px;
   background:
-    linear-gradient(180deg, rgba(20, 24, 53, 0.96), rgba(35, 28, 67, 0.88));
+    linear-gradient(180deg, rgba(7, 14, 36, 0.96), rgba(24, 9, 44, 0.9));
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.35),
-    0 0 18px rgba(255, 214, 102, 0.24);
+    0 0 18px rgba(255, 42, 180, 0.28);
   font-weight: 900;
   line-height: 1;
-  text-shadow: 0 0 12px rgba(255, 214, 102, 0.8);
+  text-shadow: 0 0 12px rgba(103, 249, 255, 0.9);
   pointer-events: none;
 }
 
@@ -83,12 +126,12 @@ body {
 
 #score-value {
   font-size: clamp(34px, 5vw, 52px);
-  color: #fff;
+  color: #67f9ff;
   letter-spacing: 0.02em;
 }
 
 .score-total {
-  color: #ffd666;
+  color: #ff72c9;
   font-size: clamp(14px, 2vw, 20px);
 }
 
@@ -97,7 +140,7 @@ canvas {
   height: auto;
   display: block;
   image-rendering: pixelated;
-  background: #17162f;
+  background: #060819;
 }
 
 .overlay {
@@ -105,8 +148,10 @@ canvas {
   inset: 48px 0 0;
   display: grid;
   place-items: center;
-  background: rgba(8, 10, 27, 0.58);
-  backdrop-filter: blur(3px);
+  background:
+    radial-gradient(circle at 50%, rgba(103, 249, 255, 0.08), transparent 12rem),
+    rgba(3, 5, 18, 0.74);
+  backdrop-filter: blur(5px);
   line-height: 1.5;
 }
 
@@ -118,22 +163,23 @@ canvas {
   width: min(380px, 82%);
   padding: 28px;
   text-align: center;
-  border: 3px solid #74ddff;
-  border-radius: 10px;
+  border: 1px solid #67f9ff;
+  border-radius: 4px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
   background:
-    linear-gradient(135deg, rgba(22, 28, 58, 0.98), rgba(54, 29, 79, 0.98));
+    linear-gradient(135deg, rgba(5, 17, 39, 0.98), rgba(35, 7, 52, 0.98));
   box-shadow:
-    8px 8px 0 rgba(7, 10, 25, 0.75),
-    0 0 28px rgba(116, 221, 255, 0.28);
+    8px 8px 0 rgba(255, 42, 180, 0.13),
+    0 0 28px rgba(103, 249, 255, 0.32);
 }
 
 .panel h1 {
   margin: 0 0 8px;
-  color: #74ddff;
+  color: #67f9ff;
   font-size: clamp(28px, 7vw, 48px);
   line-height: 1;
   text-transform: uppercase;
-  text-shadow: 0 0 18px rgba(116, 221, 255, 0.72);
+  text-shadow: 0 0 18px rgba(103, 249, 255, 0.82);
 }
 
 .panel h1.game-over-title {
@@ -153,11 +199,11 @@ canvas {
 button {
   border: 0;
   color: white;
-  background: linear-gradient(135deg, #fe5f75, #ef476f);
+  background: linear-gradient(135deg, #ff2ab4, #bd38ff);
   font: inherit;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 5px 0 #a72d4b, 0 0 18px rgba(254, 95, 117, 0.36);
+  box-shadow: 0 5px 0 #74166f, 0 0 18px rgba(255, 42, 180, 0.48);
 }
 
 .panel button {
