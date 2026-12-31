@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color: #172033;
+  font-family: "Trebuchet MS", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: #bfe8ff;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#79c8ef 0%, #bfe8ff 72%, #edf9ff 100%);
+}
+
+.game-shell {
+  position: relative;
+  width: min(960px, 100vw);
+  line-height: 0;
+}
+
+.hud {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  color: white;
+  background: #172033;
+  font-size: clamp(12px, 2vw, 18px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  background: #90d7f5;
+}
+
+.overlay {
+  position: absolute;
+  inset: 48px 0 0;
+  display: grid;
+  place-items: center;
+  background: rgba(23, 32, 51, 0.42);
+  line-height: 1.5;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(380px, 82%);
+  padding: 28px;
+  text-align: center;
+  border: 5px solid #172033;
+  border-radius: 10px;
+  background: #fff8dc;
+  box-shadow: 8px 8px 0 rgba(23, 32, 51, 0.45);
+}
+
+.panel h1 {
+  margin: 0 0 8px;
+  color: #ed6a5a;
+  font-size: clamp(28px, 7vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.panel p {
+  margin: 12px 0 20px;
+  font-weight: 700;
+}
+
+button {
+  border: 0;
+  color: white;
+  background: #ed6a5a;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b7473b;
+}
+
+.panel button {
+  min-width: 150px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 18px;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b7473b;
+}
+
+.mobile-controls {
+  display: none;
+  position: absolute;
+  inset: auto 12px 12px;
+  justify-content: space-between;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.mobile-controls button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 24px;
+  pointer-events: auto;
+  opacity: 0.82;
+  background: #172033;
+  box-shadow: 0 5px 0 #080b12;
+  touch-action: none;
+  user-select: none;
+}
+
+.mobile-controls .jump {
+  margin-left: auto;
+  background: #ed6a5a;
+  box-shadow: 0 5px 0 #b7473b;
+}
+
+.mobile-controls #right-button {
+  margin-left: 8px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mobile-controls {
+    display: flex;
+  }
+}
+
+@media (max-height: 700px) {
+  .hud {
+    height: 40px;
+  }
+
+  .overlay {
+    inset: 40px 0 0;
+  }
+}

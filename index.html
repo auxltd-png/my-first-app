@@ -1,11 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Runner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-ようこそ私のページへ！    
+  <main class="game-shell">
+    <div class="hud">
+      <span>SKY RUNNER</span>
+      <span id="score">COINS 0</span>
+      <span id="health">LIFE 3</span>
+    </div>
+
+    <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム"></canvas>
+
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1 id="title">SKY RUNNER</h1>
+        <p id="message">ゴール旗まで走り抜けよう</p>
+        <button id="start-button" type="button">スタート</button>
+      </div>
+    </div>
+
+    <div class="mobile-controls" aria-label="操作ボタン">
+      <button id="left-button" type="button" aria-label="左へ移動">←</button>
+      <button id="right-button" type="button" aria-label="右へ移動">→</button>
+      <button id="jump-button" class="jump" type="button" aria-label="ジャンプ">↑</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
