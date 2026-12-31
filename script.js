@@ -6,7 +6,7 @@ const overlay = document.getElementById("overlay");
 const titleElement = document.getElementById("title");
 const messageElement = document.getElementById("message");
 const startButton = document.getElementById("start-button");
-const scoreElement = document.getElementById("score");
+const scoreValueElement = document.getElementById("score-value");
 const healthElement = document.getElementById("health");
 
 const WORLD_WIDTH = 3200;
@@ -86,7 +86,7 @@ function resetGame() {
 }
 
 function updateHud() {
-  scoreElement.textContent = `COINS ${score}`;
+  scoreValueElement.textContent = String(score);
   healthElement.textContent = `LIFE ${health}`;
 }
 

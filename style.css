@@ -50,6 +50,48 @@ body {
   line-height: 1;
 }
 
+.score-display {
+  position: absolute;
+  z-index: 3;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 180px;
+  justify-content: center;
+  padding: 8px 18px 10px;
+  color: #fff5b0;
+  border: 2px solid rgba(255, 214, 102, 0.72);
+  border-radius: 0 0 14px 14px;
+  background:
+    linear-gradient(180deg, rgba(20, 24, 53, 0.96), rgba(35, 28, 67, 0.88));
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(255, 214, 102, 0.24);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(255, 214, 102, 0.8);
+  pointer-events: none;
+}
+
+.score-label {
+  font-size: clamp(11px, 1.8vw, 16px);
+  letter-spacing: 0.12em;
+}
+
+#score-value {
+  font-size: clamp(34px, 5vw, 52px);
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.score-total {
+  color: #ffd666;
+  font-size: clamp(14px, 2vw, 20px);
+}
+
 canvas {
   width: 100%;
   height: auto;
@@ -163,6 +205,10 @@ button:active {
 @media (max-height: 700px) {
   .hud {
     height: 40px;
+  }
+
+  .score-display {
+    top: 50px;
   }
 
   .overlay {

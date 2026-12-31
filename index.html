@@ -10,8 +10,13 @@
   <main class="game-shell">
     <div class="hud">
       <span>SKY RUNNER</span>
-      <span id="score">COINS 0</span>
       <span id="health">LIFE 3</span>
+    </div>
+
+    <div id="score" class="score-display" aria-live="polite">
+      <span class="score-label">COINS</span>
+      <span id="score-value">0</span>
+      <span class="score-total">/ 12</span>
     </div>
 
     <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム"></canvas>
