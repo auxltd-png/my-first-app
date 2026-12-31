@@ -56,10 +56,10 @@ const coins = [
 ].map(([x, y]) => ({ x, y, radius: 12, collected: false }));
 
 const enemies = [
-  { x: 850, y: 434, width: 36, height: 36, minX: 820, maxX: 1120, vx: 1.4 },
-  { x: 1420, y: 434, width: 36, height: 36, minX: 1320, maxX: 1650, vx: -1.3 },
-  { x: 2050, y: 434, width: 36, height: 36, minX: 1900, maxX: 2200, vx: 1.5 },
-  { x: 2680, y: 434, width: 36, height: 36, minX: 2500, maxX: 2980, vx: -1.6 }
+  { x: 850, y: 434, width: 36, height: 36, minX: 820, maxX: 1120, vx: 0.9 },
+  { x: 1420, y: 434, width: 36, height: 36, minX: 1320, maxX: 1650, vx: -0.8 },
+  { x: 2050, y: 434, width: 36, height: 36, minX: 1900, maxX: 2200, vx: 1.0 },
+  { x: 2680, y: 434, width: 36, height: 36, minX: 2500, maxX: 2980, vx: -1.0 }
 ];
 
 const goal = { x: 3060, y: 340, width: 36, height: 130 };
